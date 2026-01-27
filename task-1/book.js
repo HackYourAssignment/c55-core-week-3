@@ -1,3 +1,9 @@
+const bookName = "The fundamentals of JavaScript";
+
 function isBookApplicable(searchString) {
-  // Your code here
+  const cleanSearch = searchString.trim().toLowerCase(); 
+  const cleanBook = bookName.toLowerCase();              
+
+  const containWord = cleanBook.includes(cleanSearch);   
+  return containWord;                                    
 }

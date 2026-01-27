@@ -78,3 +78,55 @@ console.log("Wind chill in " + cityName2 + ": " + windChill2.toFixed(2) + "°C")
 let windSpeed3 = 25;
 let windChill3 = 13.12 + 0.6215 * tempCelsius3 - 11.37 * Math.pow(windSpeed3, 0.16) + 0.3965 * tempCelsius3 * Math.pow(windSpeed3, 0.16);
 console.log("Wind chill in " + cityName3 + ": " + windChill3.toFixed(2) + "°C");
+
+
+
+
+//DRY
+
+function cityName(name) {
+  return `Weather Report for ${name}`;
+}
+
+function getStatusCelsius(celsius) {
+  if (celsius < 0) return "Status: Freezing";
+  if (celsius < 10) return "Status: Cold";
+  if (celsius < 20) return "Status: Mild";
+  if (celsius < 30) return "Status: Warm";
+  return "Status: Hot";
+}
+
+function getStatusFahrenheit(celsius) {
+  return (celsius * 9 / 5) + 32;
+}
+
+function getStatusKelvin(celsius) {
+  return celsius + 273.15;
+}
+
+function calculateWindChill(tempCelsius, windSpeed) {
+  const windSpeedPower = Math.pow(windSpeed, 0.16);
+
+  const windChill =
+    13.12 +
+    0.6215 * tempCelsius -
+    11.37 * windSpeedPower +
+    0.3965 * tempCelsius * windSpeedPower;
+
+  return windChill;
+}
+
+function printWindChill(city, tempCelsius, windSpeed) {
+  const windChill = calculateWindChill(tempCelsius, windSpeed);
+  console.log(`Wind chill in ${city}: ${windChill.toFixed(2)}°C`);
+}
+
+function printWeatherReport(cityNameValue, celsius, windSpeed) {
+  console.log(cityName(cityNameValue));
+  console.log(`Temperature: ${celsius}°C`);
+  console.log(`Temperature: ${getStatusFahrenheit(celsius)}°F`);
+  console.log(`Temperature: ${getStatusKelvin(celsius)}K`);
+  console.log(getStatusCelsius(celsius));
+  printWindChill(cityNameValue, celsius, windSpeed);
+  console.log("---");
+}
