@@ -8,7 +8,7 @@ function isBookApplicable(searchString) {
 
 function normalizeText(s) { 
     return String(s).trim().toLowerCase().replace(/\s+/g, " "); 
-    }
+}
 
 console.log(isBookApplicable("javascript"));
 // Output: true
