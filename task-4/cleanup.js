@@ -1,45 +1,50 @@
-function fullWeatherReport(city, celsius, speed){
-  const part_1 = weatherReport(city, celsius);
-  const part_2 = windChillCalculation(city, celsius, speed);
+function fullWeatherReport(city, celsius, speed) {
+  const reportWeather = weatherReport(city, celsius);
+  const reportWind = windChillCalculation(city, celsius, speed);
 
-  return `${part_1}\n${part_2}`
+  return `${reportWeather}\n${reportWind}`;
 }
 
-function weatherReport(city, celsius){
+function weatherReport(city, celsius) {
   const fahrenheit = toFahrenheit(celsius);
   const kelvin = toKelvin(celsius);
   const status = weatherStatus(celsius);
-  
-  return `Weather Report for ${city} \nTemperature: ${celsius}°C \nTemperature: ${fahrenheit}°F \nTemperature: ${kelvin}K \n${status} \n---`}
 
-function toFahrenheit(celsius){
-  return (celsius * 9 / 5) + 32;
-}   
+  return `Weather Report for ${city} \nTemperature: ${celsius}°C \nTemperature: ${fahrenheit}°F \nTemperature: ${kelvin}K \n${status} \n---`;
+}
 
-function toKelvin(celsius){
+function toFahrenheit(celsius) {
+  return (celsius * 9) / 5 + 32;
+}
+
+function toKelvin(celsius) {
   return celsius + 273.15;
-} 
+}
 
-function weatherStatus(celsius){
+function weatherStatus(celsius) {
   if (celsius < 0) {
-      return "Status: Freezing";
+    return "Status: Freezing";
   } else if (celsius >= 0 && celsius < 10) {
-      return "Status: Cold";
+    return "Status: Cold";
   } else if (celsius >= 10 && celsius < 20) {
-      return "Status: Mild";
+    return "Status: Mild";
   } else if (celsius >= 20 && celsius < 30) {
-      return "Status: Warm";
+    return "Status: Warm";
   } else {
-      return "Status: Hot";
+    return "Status: Hot";
   }
 }
 
-function windChillCalculation(city, celsius, speed){
-  const windChill = (13.12 + 0.6215 * celsius - 11.37 * Math.pow(speed, 0.16) + 0.3965 * celsius * Math.pow(speed, 0.16)).toFixed(2);
+function windChillCalculation(city, celsius, speed) {
+  const windChill = (
+    13.12 +
+    0.6215 * celsius -
+    11.37 * Math.pow(speed, 0.16) +
+    0.3965 * celsius * Math.pow(speed, 0.16)
+  ).toFixed(2);
 
-  return `Wind chill in ${city}: ${windChill}°C`;  
+  return `Wind chill in ${city}: ${windChill}°C`;
 }
-
 
 // console.log(weatherReport("Amsterdam", 22));
 // console.log(windChillCalculation("Amsterdam", 22, 15));
